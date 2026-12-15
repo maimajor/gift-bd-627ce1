@@ -410,10 +410,11 @@ if (CONFIG.envelopeUrl) {
 const slip = document.getElementById("slip");
 const slipWrap = document.getElementById("slipWrap");
 let triedFallback = false;
+const bust = "?v=" + Date.now(); // กันแคช: สลิปเปลี่ยนใหม่ต้องเห็นทันที
 slip.addEventListener("error", function () {
   if (!triedFallback && CONFIG.slipFallback) {
     triedFallback = true;
-    slip.src = CONFIG.slipFallback;
+    slip.src = CONFIG.slipFallback + bust;
     return;
   }
   slipWrap.hidden = true;
@@ -425,7 +426,7 @@ slip.addEventListener("load", function () {
   document.getElementById("foot").hidden = false;
   if (!CONFIG.envelopeUrl) document.getElementById("scrollHint").hidden = false;
 });
-if (CONFIG.slipSrc) slip.src = CONFIG.slipSrc;
+if (CONFIG.slipSrc) slip.src = CONFIG.slipSrc + bust;
 else { slipWrap.hidden = true; document.getElementById("foot").hidden = true; }
 slip.addEventListener("click", function () {
   slip.classList.toggle("zoom");
