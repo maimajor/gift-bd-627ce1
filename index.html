@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#ffe4ee" />
+<meta name="robots" content="noindex,nofollow" />
+<title>ของขวัญวันเกิด ♡</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♥</text></svg>" />
+<style>
+  :root{
+    --ink:#7a1e3f;
+    --ink-soft:#a34a6b;
+    --rose:#ff6b9d;
+    --rose-deep:#e8437a;
+    --pink-soft:#ffc9da;
+    --cream:#fffafc;
+    --gold:#f2a93b;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  html,body{height:100%;margin:0;max-width:100%;overflow-x:hidden}
+  body{
+    font-family:"Noto Sans Thai","Thonburi",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 15% 10%, rgba(255,255,255,.85) 0 3px, transparent 4px),
+      radial-gradient(circle at 85% 18%, rgba(255,255,255,.7) 0 2px, transparent 3px),
+      radial-gradient(circle at 70% 75%, rgba(255,255,255,.6) 0 3px, transparent 4px),
+      linear-gradient(180deg,#fff1f5 0%,#ffe0eb 48%,#ffd3e2 100%);
+    background-size:220px 220px,180px 180px,260px 260px,100% 100%;
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  body[data-state="open"]{overflow-y:auto;overflow-x:hidden}
+
+  /* ---------- floating hearts background ---------- */
+  #heartsBg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  #heartsBg span{
+    position:absolute;bottom:-40px;color:var(--rose);opacity:0;
+    animation:rise linear infinite;
+    text-shadow:0 2px 10px rgba(232,67,122,.25);
+  }
+  @keyframes rise{
+    0%{transform:translateY(0) rotate(-6deg) scale(1);opacity:0}
+    12%{opacity:.55}
+    100%{transform:translateY(-108vh) rotate(8deg) scale(1.15);opacity:0}
+  }
+
+  .dots{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+    background-image:radial-gradient(rgba(255,255,255,.9) 1.6px, transparent 1.7px);
+    background-size:34px 34px;}
+
+  /* ---------- stage ---------- */
+  #stage{
+    position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:22px;
+    padding:calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 24px);
+    transition:opacity .55s ease, transform .55s ease;
+  }
+  body[data-state="open"] #stage{opacity:0;transform:scale(.9);pointer-events:none}
+
+  .stage-pill{
+    font-family:"Mali","Thonburi","Noto Sans Thai",sans-serif;
+    background:#fff;color:var(--rose-deep);
+    border:2px dashed var(--pink-soft);
+    border-radius:999px;padding:9px 20px;
+    font-size:15px;font-weight:700;letter-spacing:.04em;
+    box-shadow:0 10px 24px rgba(232,67,122,.18);
+    animation:float 5s ease-in-out infinite;
+  }
+  .stage-sub{margin:0;font-size:13px;color:var(--ink-soft);text-align:center;line-height:1.7}
+
+  .glow{
+    position:absolute;width:80vw;height:80vw;max-width:540px;max-height:540px;
+    border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle,rgba(255,107,157,.35),rgba(255,107,157,0) 62%);
+    animation:pulse 4.5s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{transform:scale(.92);opacity:.7}50%{transform:scale(1.05);opacity:1}}
+
+  .env{
+    position:relative;width:min(84vw,340px);aspect-ratio:3/2;
+    cursor:pointer;perspective:900px;
+    filter:drop-shadow(0 24px 38px rgba(184,38,92,.35));
+    animation:float 5s ease-in-out infinite;
+  }
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+  .env-body{
+    position:absolute;inset:0;border-radius:20px;z-index:2;
+    background:linear-gradient(155deg,#ff8fb8 0%,#f65d96 48%,#e8437a 100%);
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),
+               inset 0 -22px 38px rgba(158,24,74,.25);
+  }
+  .env-body::after{
+    content:"";position:absolute;inset:0;border-radius:20px;
+    background:linear-gradient(200deg,rgba(255,255,255,.22),rgba(0,0,0,.05));
+    clip-path:polygon(0 100%,50% 42%,100% 100%);
+  }
+  .env-body::before{
+    content:"♡ ♡ ♡";position:absolute;left:0;right:0;bottom:12px;
+    text-align:center;color:rgba(255,255,255,.65);font-size:13px;letter-spacing:.5em;z-index:1;
+  }
+
+  .letter{
+    position:absolute;left:8%;right:8%;top:12%;bottom:12%;
+    border-radius:12px;z-index:1;
+    background:linear-gradient(180deg,#ffffff,#fff0f5);
+    box-shadow:0 -6px 24px rgba(184,38,92,.25);
+    transform:translateY(0) scale(.96);
+    transition:transform .95s cubic-bezier(.2,.9,.2,1);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  }
+  .letter .hh{font-size:28px;line-height:1;color:var(--rose-deep)}
+  .letter .lt{font-size:11px;color:#c97b9b;letter-spacing:.22em;font-weight:600}
+
+  .env-flap{
+    position:absolute;left:0;right:0;top:0;height:56%;z-index:3;
+    background:linear-gradient(180deg,#ffb3cd 0%,#ff7dab 62%,#f4588e 100%);
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    transform-origin:top center;
+    transform:rotateX(0deg);
+    transition:transform .8s cubic-bezier(.5,-.3,.3,1.4);
+    backface-visibility:hidden;
+    border-radius:20px 20px 0 0;
+  }
+  .env-seal{
+    position:absolute;left:50%;top:56%;width:52px;height:52px;z-index:4;
+    margin-left:-26px;margin-top:-26px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#ffe9a8,#ffd166 55%,#e0a12a);
+    box-shadow:0 6px 16px rgba(184,38,92,.35), inset 0 0 0 2px rgba(255,255,255,.65);
+    display:flex;align-items:center;justify-content:center;
+    font-size:22px;color:#c2185b;
+    transition:opacity .3s ease, transform .4s ease;
+    animation:heartbeat 1.6s ease-in-out infinite;
+  }
+  @keyframes heartbeat{0%,100%{transform:scale(1)}30%{transform:scale(1.12)}45%{transform:scale(1.05)}}
+  body[data-state="opening"] .env-flap,
+  body[data-state="open"] .env-flap{transform:rotateX(-168deg)}
+  body[data-state="opening"] .letter{transform:translateY(-34%) scale(1)}
+  body[data-state="opening"] .env-seal,
+  body[data-state="open"] .env-seal{opacity:0;animation:none}
+
+  .hint{
+    font-family:"Mali","Thonburi","Noto Sans Thai",sans-serif;
+    background:#fff;color:var(--rose-deep);
+    font-size:15px;font-weight:700;
+    border-radius:999px;padding:12px 26px;
+    box-shadow:0 12px 26px rgba(232,67,122,.22);
+    animation:bob 1.8s ease-in-out infinite;text-align:center;
+  }
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  body[data-state="opening"] .hint,body[data-state="open"] .hint{opacity:0;transition:opacity .3s}
+
+  /* ---------- card ---------- */
+  #card{
+    position:relative;z-index:2;
+    width:100%;max-width:520px;margin:0 auto;
+    overflow-wrap:break-word;
+    padding:calc(env(safe-area-inset-top) + 30px) 20px calc(env(safe-area-inset-bottom) + 44px);
+    opacity:0;transform:translateY(24px);
+    transition:opacity .7s ease, transform .7s cubic-bezier(.2,.9,.2,1);
+    pointer-events:none;
+  }
+  body[data-state="open"] #card{opacity:1;transform:none;pointer-events:auto}
+
+  .cake-row{text-align:center;font-size:30px;line-height:1;margin:0 0 4px}
+  .eyebrow{
+    font-family:"Mali",sans-serif;
+    margin:0 0 4px;font-size:13px;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--rose-deep);text-align:center;font-weight:700;
+  }
+  .to{
+    font-family:"Mali",sans-serif;
+    margin:0 0 22px;text-align:center;font-size:22px;color:var(--ink);font-weight:700;
+  }
+
+  .amount-card{
+    background:#fff;border:2px dashed var(--pink-soft);
+    border-radius:26px;padding:24px 18px 18px;text-align:center;
+    box-shadow:0 16px 36px rgba(232,67,122,.16);
+    margin:0 0 20px;
+  }
+  .amount{
+    display:flex;align-items:baseline;justify-content:center;gap:6px;
+    font-family:"Mali","Thonburi","Noto Serif Thai",serif;
+    font-weight:700;max-width:100%;
+  }
+  .amount .cur{flex:0 0 auto;font-size:clamp(20px,5.5vw,28px);color:var(--rose-deep)}
+  .amount .num{
+    flex:0 0 auto;font-size:clamp(42px,14vw,72px);line-height:1.1;white-space:nowrap;
+    background:linear-gradient(180deg,#ff8fb8,#e8437a 60%,#c2185b);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    font-variant-numeric:tabular-nums;
+  }
+  .amount-sub{margin:8px 0 0;font-size:13px;color:var(--ink-soft);letter-spacing:.04em}
+  .amount-hearts{margin:10px 0 0;color:var(--rose);font-size:14px;letter-spacing:.35em}
+
+  .msg-card{
+    background:rgba(255,255,255,.92);
+    border-radius:26px;padding:26px 22px;
+    box-shadow:0 16px 36px rgba(232,67,122,.14);
+    margin:0 0 18px;
+  }
+  .msg-heart{text-align:center;color:var(--rose);font-size:20px;margin:0 0 10px}
+  .msg{margin:0;text-align:center}
+  .msg p{
+    margin:0 0 12px;font-size:16.5px;line-height:1.9;color:var(--ink);
+  }
+  .msg p:last-child{margin-bottom:0}
+
+  .sign{margin:0 0 6px;text-align:center;font-size:15px;line-height:1.9;color:var(--ink-soft)}
+  .sign b{
+    display:block;font-family:"Mali",sans-serif;
+    font-weight:700;color:var(--rose-deep);font-size:19px;margin-top:2px;
+  }
+
+  .scroll-hint{
+    text-align:center;margin:26px 0 0;color:var(--rose-deep);
+    font-family:"Mali",sans-serif;font-weight:700;font-size:15px;
+  }
+  .scroll-hint .arrow{display:block;font-size:22px;animation:bob 1.4s ease-in-out infinite}
+
+  .cta{
+    display:block;width:100%;border:0;cursor:pointer;
+    padding:18px 20px;border-radius:999px;
+    font-family:inherit;font-size:17px;font-weight:800;color:#fff;
+    background:linear-gradient(180deg,#ff8fb8,#e8437a);
+    box-shadow:0 14px 30px rgba(232,67,122,.35), inset 0 -3px 0 rgba(0,0,0,.1);
+    transition:transform .15s ease, box-shadow .2s ease;
+  }
+  .cta:active{transform:scale(.975)}
+  .cta-note{margin:12px 0 0;text-align:center;font-size:12px;color:var(--ink-soft)}
+
+  .slip-wrap{margin:16px 0 0;text-align:center}
+  .slip-wrap[hidden]{display:none}
+  .slip-label{
+    font-family:"Mali",sans-serif;font-weight:700;
+    margin:0 0 12px;font-size:16px;color:var(--rose-deep);
+  }
+  #slip{
+    display:block;width:100%;max-width:330px;margin:0 auto;border-radius:20px;
+    background:#fff;
+    box-shadow:0 20px 44px rgba(184,38,92,.28),0 0 0 3px #fff;
+    transition:transform .25s ease;cursor:zoom-in;
+  }
+  #slip:active{transform:scale(.985)}
+  #slip.zoom{
+    position:fixed;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;
+    border-radius:0;background:#000;z-index:99;padding:10px;box-shadow:none;cursor:zoom-out;
+  }
+  .foot{margin:16px 0 0;text-align:center;font-size:12px;color:var(--ink-soft)}
+
+  .devbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:200;
+    background:#ffd166;color:#3a2a00;font-size:12px;line-height:1.6;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  }
+
+  /* ---------- confetti hearts ---------- */
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+  #confetti i{
+    position:absolute;top:-12vh;width:9px;height:14px;border-radius:2px;opacity:0;
+    animation:fall linear forwards;
+  }
+  #confetti b{
+    position:absolute;top:-6vh;opacity:0;color:var(--rose-deep);
+    animation:fallHeart linear forwards;
+  }
+  @keyframes fall{
+    0%{opacity:1;transform:translateY(0) rotate(0deg)}
+    100%{opacity:.9;transform:translateY(118vh) rotate(720deg)}
+  }
+  @keyframes fallHeart{
+    0%{opacity:0;transform:translateY(0) rotate(-10deg) scale(.8)}
+    12%{opacity:1}
+    100%{opacity:.85;transform:translateY(112vh) rotate(24deg) scale(1.1)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .env,.glow,.hint,.env-seal,.stage-pill{animation:none}
+    #confetti,#heartsBg{display:none}
+  }
+  /* โหมดภาพนิ่ง (?still) สำหรับถ่ายภาพตรวจหน้าตา — การใช้งานจริงไม่ใช้ค่านี้ */
+  body.still *,body.still *::before,body.still *::after{transition:none !important;animation:none !important}
+  body.still #card{opacity:1 !important;transform:none !important}
+  body.still #stage{opacity:0 !important}
+</style>
+</head>
+<body data-state="closed">
+
+<div class="dots"></div>
+<div id="heartsBg"></div>
+
+<div id="stage">
+  <div class="glow"></div>
+  <div class="stage-pill">♡ มีของขวัญให้เธอด้วย ♡</div>
+  <div class="env" id="env" role="button" tabindex="0" aria-label="แตะเพื่อเปิดซอง">
+    <div class="letter">
+      <div class="hh">♡</div>
+      <div class="lt">FOR YOU</div>
+    </div>
+    <div class="env-body"></div>
+    <div class="env-flap"></div>
+    <div class="env-seal">♡</div>
+  </div>
+  <p class="stage-sub">สแกนแล้วเจอของขวัญชิ้นพิเศษ<br />แตะที่ซองด้านบนเพื่อเปิดได้เลย</p>
+  <div class="hint">แตะที่ซองเพื่อเปิด ♡</div>
+</div>
+
+<main id="card" aria-hidden="true">
+  <p class="cake-row" aria-hidden="true">♡</p>
+  <p class="eyebrow">Happy Birthday</p>
+  <h1 class="to" id="toName">ถึง…</h1>
+
+  <section class="amount-card">
+    <div class="amount">
+      <span class="cur">฿</span><span class="num" id="amountNum">0</span>
+    </div>
+    <p class="amount-sub">ของขวัญวันเกิดปีนี้ โอนให้เธอแล้วนะ</p>
+    <p class="amount-hearts">♡ ♡ ♡</p>
+  </section>
+
+  <section class="msg-card">
+    <p class="msg-heart">♡ ♡ ♡</p>
+    <div class="msg" id="msg"></div>
+    <p class="sign" id="sign"></p>
+  </section>
+
+  <button class="cta" id="cta" hidden>รับเงินเข้าบัญชี</button>
+  <p class="cta-note" id="ctaNote" hidden>กดแล้วระบบจะเปิดหน้าซองของขวัญให้กดรับ</p>
+
+  <p class="scroll-hint" id="scrollHint">เลื่อนลงไปอีกนิด มีอะไรรออยู่ข้างล่างนะ<span class="arrow">↓</span></p>
+
+  <div class="slip-wrap" id="slipWrap" hidden>
+    <p class="slip-label">♡ สลิปการโอนเงิน ♡</p>
+    <img id="slip" alt="สลิปการโอนเงิน" />
+  </div>
+
+  <p class="foot" id="foot">แตะที่สลิปเพื่อดูเต็มจอ</p>
+</main>
+
+<div id="confetti"></div>
+
+<script>
+/* ============================================================
+   ตั้งค่าตรงนี้ที่เดียว
+   ============================================================ */
+const CONFIG = {
+  toName: "ที่รัก",                       // ชื่อแฟน
+  amount: 13000,                          // จำนวนเงิน
+  message: [
+    "สุขสันต์วันเกิดนะ ขอบคุณที่เข้ามาเป็นส่วนสำคัญในชีวิตเรา",
+    "ของขวัญชิ้นนี้ตั้งใจโอนให้เธอไว้ก่อนเลย เอาไปใช้กับสิ่งที่เธออยากได้จริง ๆ นะ",
+    "ขอให้ปีนี้ของเธอเต็มไปด้วยรอยยิ้ม สุขภาพแข็งแรง และมีเราอยู่ข้าง ๆ เสมอ"
+  ],
+  signName: "จากคนที่รักเธอที่สุด",        // ชื่อผู้ให้
+  // ลิงก์ซองอั่งเปา (ถ้าใช้แผนโอนก่อน ให้เว้นว่างไว้ ปุ่มจะซ่อนเอง)
+  envelopeUrl: "",
+  // ชื่อไฟล์รูปสลิปที่วางไว้ข้าง ๆ ไฟล์นี้ (ยังไม่มี slip.jpg จะใช้รูปตัวอย่าง)
+  slipSrc: "slip.jpg",
+  slipFallback: "slip-sample.jpg"
+};
+/* ============================================================ */
+
+const body = document.body;
+const env = document.getElementById("env");
+const card = document.getElementById("card");
+const confetti = document.getElementById("confetti");
+const numEl = document.getElementById("amountNum");
+const dev = location.search.includes("dev");
+
+/* --- พื้นหลังหัวใจลอย --- */
+(function heartsBg() {
+  const wrap = document.getElementById("heartsBg");
+  const glyphs = ["♡", "♥", "♡", "♥"];
+  for (let i = 0; i < 14; i++) {
+    const s = document.createElement("span");
+    s.textContent = glyphs[i % glyphs.length];
+    s.style.left = Math.random() * 96 + "vw";
+    s.style.fontSize = 13 + Math.random() * 20 + "px";
+    s.style.animationDuration = 9 + Math.random() * 9 + "s";
+    s.style.animationDelay = -Math.random() * 12 + "s";
+    s.style.color = ["#ff6b9d", "#f4588e", "#ffb3cd", "#e8437a"][i % 4];
+    wrap.appendChild(s);
+  }
+})();
+
+/* --- เนื้อหา --- */
+document.getElementById("toName").textContent = "ถึง " + CONFIG.toName + " ♡";
+document.getElementById("msg").innerHTML = CONFIG.message
+  .map(function (t) { return "<p>" + t + "</p>"; })
+  .join("");
+document.getElementById("sign").innerHTML =
+  "ด้วยรักทั้งหมด<b>" + CONFIG.signName + "</b>";
+
+const cta = document.getElementById("cta");
+const ctaNote = document.getElementById("ctaNote");
+if (CONFIG.envelopeUrl) {
+  cta.hidden = false;
+  ctaNote.hidden = false;
+  cta.addEventListener("click", function () {
+    window.location.href = CONFIG.envelopeUrl;
+  });
+} else {
+  document.getElementById("scrollHint").hidden = false;
+}
+
+/* --- สลิป --- */
+const slip = document.getElementById("slip");
+const slipWrap = document.getElementById("slipWrap");
+let triedFallback = false;
+slip.addEventListener("error", function () {
+  if (!triedFallback && CONFIG.slipFallback) {
+    triedFallback = true;
+    slip.src = CONFIG.slipFallback;
+    return;
+  }
+  slipWrap.hidden = true;
+  document.getElementById("foot").hidden = true;
+  document.getElementById("scrollHint").hidden = true;
+});
+slip.addEventListener("load", function () {
+  slipWrap.hidden = false;
+  document.getElementById("foot").hidden = false;
+  if (!CONFIG.envelopeUrl) document.getElementById("scrollHint").hidden = false;
+});
+if (CONFIG.slipSrc) slip.src = CONFIG.slipSrc;
+else { slipWrap.hidden = true; document.getElementById("foot").hidden = true; }
+slip.addEventListener("click", function () {
+  slip.classList.toggle("zoom");
+});
+
+/* --- ตัวเลขวิ่ง --- */
+function formatTH(n) {
+  return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+function countUp(target, dur) {
+  const start = performance.now();
+  function tick(now) {
+    const p = Math.min(1, (now - start) / dur);
+    const eased = 1 - Math.pow(1 - p, 3);
+    numEl.textContent = formatTH(Math.round(target * eased));
+    if (p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+/* --- คอนเฟตตี + หัวใจโปรย --- */
+function popConfetti() {
+  const colors = ["#ff6b9d", "#ffd166", "#ffffff", "#f4588e", "#ffb3cd", "#f2a93b"];
+  for (let i = 0; i < 60; i++) {
+    const s = document.createElement("i");
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.background = colors[(Math.random() * colors.length) | 0];
+    s.style.animationDuration = 2.2 + Math.random() * 1.8 + "s";
+    s.style.animationDelay = Math.random() * 0.5 + "s";
+    s.style.width = 6 + Math.random() * 7 + "px";
+    s.style.height = 10 + Math.random() * 10 + "px";
+    confetti.appendChild(s);
+    setTimeout(function () { s.remove(); }, 4600);
+  }
+  for (let i = 0; i < 22; i++) {
+    const h = document.createElement("b");
+    h.textContent = Math.random() > 0.5 ? "♥" : "♡";
+    h.style.left = Math.random() * 98 + "vw";
+    h.style.fontSize = 14 + Math.random() * 18 + "px";
+    h.style.color = ["#e8437a", "#ff6b9d", "#f4588e"][i % 3];
+    h.style.animationDuration = 2.6 + Math.random() * 1.6 + "s";
+    h.style.animationDelay = (0.2 + Math.random() * 0.7) + "s";
+    confetti.appendChild(h);
+    setTimeout(function () { h.remove(); }, 5200);
+  }
+}
+
+/* --- เปิดซอง --- */
+let opened = false;
+function openGift() {
+  if (opened) return;
+  opened = true;
+  body.setAttribute("data-state", "opening");
+  if (navigator.vibrate) navigator.vibrate(18);
+  setTimeout(popConfetti, 420);
+  setTimeout(function () {
+    body.setAttribute("data-state", "open");
+    card.setAttribute("aria-hidden", "false");
+    countUp(CONFIG.amount, 1500);
+    window.scrollTo(0, 0);
+  }, 950);
+}
+
+env.addEventListener("click", openGift);
+env.addEventListener("keydown", function (e) {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openGift(); }
+});
+
+/* --- โหมด dev --- */
+if (location.search.includes("open")) {
+  if (location.search.includes("still")) {
+    body.classList.add("still");
+    opened = true;
+    body.setAttribute("data-state", "open");
+    card.setAttribute("aria-hidden", "false");
+    numEl.textContent = formatTH(CONFIG.amount);
+  } else {
+    setTimeout(openGift, 250);
+  }
+}
+if (dev && !CONFIG.envelopeUrl) {
+  const bar = document.createElement("div");
+  bar.className = "devbar";
+  bar.textContent = "พรีวิว: สลิปยังเป็นรูปตัวอย่าง (slip-sample.jpg) — ยังไม่ได้ขึ้นเว็บจริง";
+  document.body.appendChild(bar);
+}
+</script>
+</body>
+</html>
