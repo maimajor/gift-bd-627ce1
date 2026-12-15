@@ -66,22 +66,22 @@
   .screen.show{opacity:1;transform:none;pointer-events:auto}
 
   /* ---------- polaroid slideshow (sides) ---------- */
-  .polaroid{position:absolute;width:80px;background:#fff;padding:5px 5px 14px;border-radius:6px;box-shadow:0 14px 30px rgba(150,30,80,.28);z-index:4;transition:opacity .5s ease,transform .5s ease}
-  .polaroid .slot{width:100%;height:88px;overflow:hidden;border-radius:3px;background:#ffe0eb}
+  .polaroid{position:absolute;width:118px;background:#fff;padding:6px 6px 18px;border-radius:6px;box-shadow:0 14px 30px rgba(150,30,80,.28);z-index:4;transition:opacity .5s ease,transform .5s ease}
+  .polaroid .slot{width:100%;height:132px;overflow:hidden;border-radius:3px;background:#ffe0eb}
   .polaroid img,.polaroid video{width:100%;height:100%;object-fit:cover;display:block}
   .polaroid .cap{text-align:center;font-size:11px;color:#c2185b;margin-top:4px}
   .polaroid.swap{animation:polpop .45s cubic-bezier(.2,1.3,.3,1)}
   @keyframes polpop{0%{transform:scale(.9) rotate(var(--tilt,0deg))}100%{transform:scale(1) rotate(var(--tilt,0deg))}}
   /* โพลารอยด์อยู่มุมบนข้างหัวเรื่อง ไม่ทับข้อความในการ์ด */
-  #polL{left:0;top:8px;transform:rotate(-7deg);--tilt:-7deg}
-  #polR{right:0;top:8px;transform:rotate(6deg);--tilt:6deg}
-  @media (max-width:380px){.polaroid{width:68px}.polaroid .slot{height:76px}}
+  #polL{left:-20px;top:-34px;transform:rotate(-7deg);--tilt:-7deg}
+  #polR{right:-20px;top:-34px;transform:rotate(6deg);--tilt:6deg}
+  @media (max-width:380px){.polaroid{width:104px}.polaroid .slot{height:116px}}
 
   /* ---------- story ---------- */
   .story-head{position:relative;z-index:2;text-align:center;margin:0 0 18px}
   .eyebrow{margin:0 0 2px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--rose-deep);font-weight:700}
-  .toName{margin:0;font-size:25px;font-weight:700;color:var(--ink);padding:0 74px}
-  @media (max-width:380px){.toName{font-size:22px;padding:0 62px}}
+  .toName{margin:0;font-size:24px;font-weight:700;color:var(--ink);padding:0 96px}
+  @media (max-width:380px){.toName{font-size:21px;padding:0 84px}}
   .toName .h{color:var(--rose-deep)}
   .story-card{position:relative;z-index:2;background:rgba(255,255,255,.95);border:2px dashed var(--pink-soft);border-radius:26px;padding:26px 22px 22px;box-shadow:0 16px 36px rgba(232,67,122,.16);min-height:270px}
   .line{margin:0 0 16px;font-size:17.5px;line-height:1.95;color:var(--ink);min-height:1.95em}
@@ -222,9 +222,11 @@ const CONFIG = {
   slipSrc: "slip.jpg",
   slipFallback: "slip-sample.jpg",
   media: [
-    "media/p1.jpg", "media/clip1.mp4", "media/p2.jpg", "media/p3.jpg",
-    "media/clip2.mp4", "media/p4.jpg", "media/p5.jpg", "media/p6.jpg",
-    "media/p7.jpg", "media/p8.jpg"
+    "media/c01.jpg", "media/c02.jpg", "media/c03.jpg", "media/c04.jpg",
+    "media/c05.jpg", "media/c06.jpg", "media/vclip1.mp4", "media/c07.jpg",
+    "media/c08.jpg", "media/c09.jpg", "media/c10.jpg", "media/vclip2.mp4",
+    "media/c11.jpg", "media/c12.jpg", "media/c13.jpg", "media/c14.jpg",
+    "media/c15.jpg", "media/c16.jpg", "media/c17.jpg", "media/c18.jpg"
   ]
 };
 /* ============================================================ */
@@ -324,7 +326,7 @@ function startSlideshow() {
     pol.timer = setInterval(function () {
       pol.idx += 2;
       setPolaroid(pol, CONFIG.media[pol.idx % CONFIG.media.length]);
-    }, 3400 + k * 700);
+    }, 2600 + k * 600);
   });
 }
 
